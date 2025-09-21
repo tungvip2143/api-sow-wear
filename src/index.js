@@ -24,14 +24,15 @@ app.get("/", (req, res) => {
   res.send("Hello from Vercel!");
 });
 
+// Khởi tạo database connection
 sequelize
   .authenticate() // xác thực kết nối đến cơ sở dữ liệu
   .then(() => {
     console.log("Database connected!");
-    app.listen(3002, () =>
-      console.log("Server running at http://localhost:3002")
-    );
   })
   .catch((err) => {
     console.error("Unable to connect to the database:", err);
   });
+
+// Export app for Vercel
+module.exports = app;
